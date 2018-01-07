@@ -1,1 +1,1 @@
-![Silicon Semiconductors](https://user-images.githubusercontent.com/4575064/34646814-393f2c28-f383-11e7-9c5b-ac72aa22613c.png)
+![Silicon Architecture](https://user-images.githubusercontent.com/4575064/34541424-2b7b6c24-f0e9-11e7-8023-abc0df48c9c4.png)
