@@ -1,1 +1,1 @@
-Home page
+![Silicon Semiconductors](https://user-images.githubusercontent.com/4575064/34646814-393f2c28-f383-11e7-9c5b-ac72aa22613c.png)
