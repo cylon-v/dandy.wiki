@@ -1,4 +1,4 @@
-![Silicon Architecture](https://user-images.githubusercontent.com/4575064/34541424-2b7b6c24-f0e9-11e7-8023-abc0df48c9c4.png)
+![Dandy Architecture](https://user-images.githubusercontent.com/4575064/34541424-2b7b6c24-f0e9-11e7-8023-abc0df48c9c4.png)
 
 Model-View-Controller (MVC) now is a sign of bad taste. Everybody who built more or less serious production
 web-application know that controllers become to be fat. Splitting controllers by context can a bit improve
@@ -26,7 +26,7 @@ It roughly violates one of main OOP rules - [Single Responsibility Principle]().
 to control the process of request handling", but it's too large responsibility. Actually it's responsible for creating,
 updating and deleting models, showing views, services invocation and so on. And it's an ideal picture. Usual situation is
 when domain code is located in controllers.
-Silicon replaces regular controllers with a chain of atomic actions. It doesn't protect you to use bad practices but
+Dandy replaces regular controllers with a chain of atomic actions. It doesn't protect you to use bad practices but
 allows to easily separate \[controller-\]actions. Every action is a simple brick:
 
 ```ruby
@@ -43,7 +43,7 @@ class UpdateUser
 end
 ```
 
-A route can represent much more complicated logic containing several steps. For that purpose Silicon provides an ability
+A route can represent much more complicated logic containing several steps. For that purpose Dandy provides an ability
 to chain actions:
 
 ```
