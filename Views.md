@@ -1,8 +1,8 @@
-By default Silicon handles only JSON requests using [JBuilder](https://github.com/rails/jbuilder) engine. But you can extend a number of engines using
+By default Dandy handles only JSON requests using [JBuilder](https://github.com/rails/jbuilder) engine. But you can extend a number of engines using
 method `add_view_builder` in your `app.rb`:
 
 ```ruby
-class App < Silicon::App
+class App < Dandy::App
  def initialize
     super
 
@@ -11,7 +11,7 @@ class App < Silicon::App
 end
 ```
 
-View templates are located in `views` directory; you can change default location in `silicon.yml`:
+View templates are located in `views` directory; you can change default location in `dandy.yml`:
 ```
 path:
   views: custom/views/location
