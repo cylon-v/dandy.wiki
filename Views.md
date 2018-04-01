@@ -21,7 +21,7 @@ In view template you can use any objects registered in the container. In example
 
 ```
     GET /posts/$id
-    -> load_user -> load_post -> load_comments -> :respond <- show_post
+    -> load_user -> post@load_post -> comments@load_comments -> :respond <- show_post
 ```
 
 and it's implementation in Ruby:
@@ -36,10 +36,6 @@ class LoadPost
     # Not a real ORM, just for the demo.
     # Posts.find(id)
   end
-    
-  def result_name
-    'post'
-  end
 end
 
 class LoadComments
@@ -50,15 +46,6 @@ class LoadComments
   def call
     # Not a real ORM, just for the demo.
     # Comments.where(post: post)
-  end
-    
-  def result_name
-    # as you probably noticed this annoying action can be replaced 
-    # with a convention in your own base class for application actions. 
-    # Also instead of this declaration you can still use default name 
-    # for actions like 'load_comments_result'.
-  
-    'comments'
   end
 end
 ```
