@@ -1,4 +1,4 @@
-Silicon Router is completely new vision of how to create flexible, lightweight, language-independent DSL for designing
+Dandy Router is completely new vision of how to create flexible, lightweight, language-independent DSL for designing
 a schema of web-application routing. Rails, Hanami, Sinatra and others provide more or less visually similar DSL for
 defining routing schema. Their routers use Ruby blocks-based DSL for that. Ruby is a power, Ruby is a weakness:
 for such purpose Ruby is too verbose. An example demonstrating all features:   
@@ -30,7 +30,7 @@ for such purpose Ruby is too verbose. An example demonstrating all features:
 :catch -> handle_errors
 ```  
 
-Routes configuration by default is located in file `app/app.routes`. You can change it's location in `silicon.yml` file.   
+Routes configuration by default is located in file `app/app.routes`. You can change it's location in `dandy.yml` file.   
 
 ## Action path
 Routes definition has tree-like structure. There're two root entries - :receive and :catch.
@@ -74,7 +74,7 @@ More interesting case:
 The time of execution of asynchronous and parallel operations can be limited in config file (by default it's 10 seconds). 
 
 ## Sending Response
-By default Silicon responds with HTTP status 200 (201 for POST) and empty body. You can define :respond instructions
+By default Dandy responds with HTTP status 200 (201 for POST) and empty body. You can define :respond instructions
 for sending custom status and specific response body:
 
 ```
