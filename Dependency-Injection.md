@@ -1,4 +1,4 @@
-Dependency Injection (DI) is a heart of Silicon web-application. Every Silicon action can utilize known variables/entities 
+Dependency Injection (DI) is a heart of Dandy web-application. Every Dandy action can utilize known variables/entities 
 in the application. In example:
 
 when you have:
@@ -59,7 +59,7 @@ class ShowPost
 end
 ```
 
-In order to support another types by DI you need to adjust the configuration `silicon.yml`:
+In order to support another types by DI you need to adjust the configuration `dandy.yml`:
 
 ```
 path:
@@ -69,8 +69,8 @@ path:
 ```
 
 ### Objects lifetime
-As mentioned before, dependency injection is a heart of Silicon. And as you probably noticed we register dependencies 
-for every new request. In order to avoid leaking the memory for request-specific objects Silicon uses Hypo::Scope lifetime 
+As mentioned before, dependency injection is a heart of Dandy. And as you probably noticed we register dependencies 
+for every new request. In order to avoid leaking the memory for request-specific objects Dandy uses Hypo::Scope lifetime 
 style for registered objects. Every time when request is ending the dependencies remove from the container. 
 
 BTW, using Hypo::Scope and it's `finalize` method definition you can implement 
