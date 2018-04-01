@@ -36,18 +36,11 @@ class ShowPost
 end
 ```  
 
-You can customize the name of action result:
+It's better to use exact name of returned result in the routing definition:
+/post/$id ->
+  GET -> post@load_post -> show_post
 
-```ruby
-class LoadPost
-  #...
-  def result_name
-    'post'
-  end 
-end
-```
-
-and use:
+and use it:
 
 ```ruby
 class ShowPost
