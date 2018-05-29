@@ -7,14 +7,14 @@ for such purpose Ruby is too verbose. An example demonstrating all features:
 :receive
     .->
         /auth ->
-            :before -> load_current_user
+            :before -> current_user@load_current_user
 
             /posts ->
                 GET -> list_posts
                 POST -> create_post
 
                 $id ->
-                    :before -> load_post
+                    :before -> post@load_post
 
                     GET -> show_post
                     PATCH -> update_post -> :respond =200
