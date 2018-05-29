@@ -106,7 +106,7 @@ You can use a parameters for such calls. They cannot be declared directly in rou
 
 ```
  /user/change_role ->
-   PATCH -> user@load_current_user -> user.change_role
+   PATCH -> user@load_user -> user.change_role
 ```
 
 ```ruby
