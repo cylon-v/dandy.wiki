@@ -1,5 +1,6 @@
 ![Dandy Architecture](https://user-images.githubusercontent.com/4575064/34541424-2b7b6c24-f0e9-11e7-8023-abc0df48c9c4.png)
 
+# Basics
 Model-View-Controller (MVC) now is a sign of bad taste. Everybody who built more or less serious production
 web-application know that controllers become to be fat. Splitting controllers by context can a bit improve
 the situation but it's a visual trick, it still looks like:
@@ -43,14 +44,16 @@ class UpdateUser
 end
 ```
 
-A route can represent much more complicated logic containing several steps. For that purpose Dandy provides an ability
-to chain actions:
+A route can represent much more complicated logic containing several steps. For that purpose Dandy provides an ability to chain actions:
 
 ```
     -> user@load_user -> update_user -> notify_admin -> log_action
 ```
 
-Every of enumerated above actions are classes respond to method "call". Each action should be as small as it possible: ideally they should do only one thing. An action can return a result using "@" operator. The value declared by "@" can be used by the next actions. For example:
+Every of enumerated above actions are classes respond to method "call". Each action should be as small as it possible: ideally they should do only one thing. 
+
+# Data flow
+An action can return a result using "@" operator. The value declared by "@" can be used by the next actions. For example:
 
 ```
     -> user@load_user -> update_user
@@ -81,5 +84,20 @@ class UpdateUser
 end
 ```
 
-
 ## Direct object calls
+You don't need to create an action just for a trivial delegation. Let's say we have User entity:
+
+```ruby
+class User
+  ...
+  def full_name
+    "#{first_name} #{last_name}"
+  end
+end
+```
+
+you can easily access members of registered objects ("@") directly in route definition:
+```
+ /user/what_is_my_full_name ->
+   GET -> user@load_current_user -> user.full_name
+```
