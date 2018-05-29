@@ -83,9 +83,3 @@ for sending custom status and specific response body:
 ``` 
 
 Expression `:respond <-` declares a view ("comment_plain") and a status `=` (201). Details about views formatting are described below.
-
-## Request context
-### dandy_query
-### dandy_data
-### dandy_params
-### dandy_files
