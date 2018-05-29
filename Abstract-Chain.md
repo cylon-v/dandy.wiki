@@ -101,3 +101,20 @@ you can easily access members of registered objects ("@") directly in route defi
  /user/what_is_my_full_name ->
    GET -> user@load_current_user -> user.full_name
 ```
+
+You can use a parameters for such calls. They cannot be declared directly in route definition in order to keep it clean. All you need - just enumerate desired parameters in method signature, Dandy will "inject" required dependencies into the method:
+
+```
+ /user/change_role ->
+   PATCH -> user@load_current_user -> user.change_role
+```
+
+```ruby
+class User
+  ...
+  def change_role(role)
+    @role = role
+  end
+end
+```
+
