@@ -118,3 +118,8 @@ class User
 end
 ```
 
+# Request context
+## dandy_query
+## dandy_data
+## dandy_params
+## dandy_files
