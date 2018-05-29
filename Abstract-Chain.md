@@ -102,7 +102,7 @@ you can easily access members of registered objects ("@") directly in route defi
    GET -> user@load_current_user -> user.full_name
 ```
 
-You can use a parameters for such calls. They cannot be declared directly in route definition in order to keep it clean. All you need - just enumerate desired parameters in method signature, Dandy will "inject" required dependencies into the method:
+You can use a parameters for such calls. They cannot be declared directly in route definition in order to keep it clean. But all you need - just enumerate desired parameters in method signature, Dandy will "inject" required dependencies into the method:
 
 ```
  /user/$id/change_role ->
