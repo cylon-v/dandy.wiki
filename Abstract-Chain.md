@@ -47,8 +47,39 @@ A route can represent much more complicated logic containing several steps. For 
 to chain actions:
 
 ```
-    -> update_user -> notify_admin -> log_action
+    -> user@load_user -> update_user -> notify_admin -> log_action
 ```
 
-Every of enumerated above actions are classes respond to method "call". More details about chains construction are  
-described below.
+Every of enumerated above actions are classes respond to method "call". Each action should be as small as it possible: ideally they should do only one thing. An action can return a result using "@" operator. The value declared by "@" can be used by the next actions. For example:
+
+```
+    -> user@load_user -> update_user
+```
+
+```ruby
+class LoadUser
+  def initialize(id)
+    @id = id
+  end
+  def call
+    @user_repo.find(@id)
+  end
+end
+```
+
+Action "load_user" automatically registers "user" object in DI container. You can easily use it in "update_user":
+
+```ruby
+class UpdateUser
+  def initialize(user, dandy_data)
+    @user = user
+    @data = dandy_data
+  end
+  def call
+    @user.update(@data)
+  end
+end
+```
+
+
+## Direct object calls
