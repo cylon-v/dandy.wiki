@@ -118,8 +118,90 @@ class User
 end
 ```
 
-# Request context
-## dandy_query
-## dandy_data
-## dandy_params
-## dandy_files
+# Dandy Request Context
+As described above you can inject request parameters directly to an action.
+Also you can access other request values like query parameters, form data, etc.
+
+`dandy_params` - is a params of the request like `user/1/post/12` represented as Ruby hash. Usage example:
+```ruby
+class LoadPost
+ def initialize(post_repo, dandy_params)
+   @dandy_params = dandy_params
+   @post_repo = post_repo
+ end 
+ 
+ def call
+   @post_repo.get_by_id(@dandy_params[:id])
+ end
+end
+```
+
+`dandy_data` - is a JSON-object sent from client in request body and represented as Ruby hash. Usage example:
+```ruby
+class UpdatePost
+ def initialize(post, dandy_data)
+   @post = post
+   @dandy_data = dandy_data
+ end 
+ 
+ def call
+   @post.update(@dandy_data)
+ end
+end
+```
+
+`dandy_query` - is a query of the request like `?user_id=1&post_id=12` represented as Ruby hash.
+```ruby
+class FindPosts
+ def initialize(post_repo, dandy_query)
+   @dandy_query = dandy_query
+   @post_repo = post_repo
+ end 
+ 
+ def call
+   @post_repo.find_posts(type: dandy_query[:type])
+ end
+end
+```
+
+`dandy_files` - is an array of files extracted multipart data.
+
+```ruby
+class ImportPost
+ def initialize(post_repo, dandy_files, current_user)
+   @dandy_files = dandy_files
+   @post_repo = post_repo
+   @current_user = current_user
+ end 
+ 
+ def call
+   post = extracted_post.merge(user: @current_user)
+   @post_repo.create(post)
+ end
+ 
+ private
+ def extracted_post
+   json = @dandy_files[0][:tempfile].read
+   ...
+ end 
+end
+```
+
+## Keys Format
+If your frontend application uses camelCase keys then Dandy converts them automatically to snake_case. In example:
+
+You send POST request with data:
+```json
+{
+  authorName: 'Author Name'
+}
+```
+In Dandy action you receive a hash:
+```ruby
+{:author_name: 'Author Name'}
+```
+By default Dandy sends back a JSON in snake_case. If you wanna receive JSON in camelCase you need specify
+the format in HTTP headers. For that purpose just add header `'Keys-Format': 'camel'` to your request.
+
+## Response Format
+You should explicitly specify header `'Accept'` for your requests. For JS-applications it should be `'Accept': 'application/json'`. 
