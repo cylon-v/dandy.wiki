@@ -193,12 +193,12 @@ If your frontend application uses camelCase keys then Dandy converts them automa
 You send POST request with data:
 ```json
 {
-  authorName: 'Author Name'
+  "authorName": "Author Name"
 }
 ```
 In Dandy action you receive a hash:
 ```ruby
-{:author_name: 'Author Name'}
+{:author_name => 'Author Name'}
 ```
 By default Dandy sends back a JSON in snake_case. If you wanna receive JSON in camelCase you need specify
 the format in HTTP headers. For that purpose just add header `'Keys-Format': 'camel'` to your request.

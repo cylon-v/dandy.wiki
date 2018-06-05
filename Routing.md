@@ -22,7 +22,10 @@ for such purpose Ruby is too verbose. An example demonstrating all features:
 
                     /comments ->
                         GET -> list_comments
-                        POST => add_comment => notify_author =* notify_subscribers -> :respond <- comment_plain =201
+                        POST => add_comment \
+                             => notify_author \
+                             =* notify_subscribers \
+                             -> :respond <- comment_plain =201
 
                         $comment_id ->
                             GET -> show_comment -> :respond <- comment
