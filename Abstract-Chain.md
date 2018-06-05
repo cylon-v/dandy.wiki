@@ -164,7 +164,7 @@ class FindPosts
 end
 ```
 
-`dandy_files` - is an array of files extracted multipart data.
+`dandy_files` - is an array of files extracted from multipart data.
 
 ```ruby
 class ImportPost
